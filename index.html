@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f2f7" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="每日规划" />
+    <title>每日规划</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1 id="viewTitle">今日</h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="notifyButton" type="button" title="允许提醒">⌁</button>
+          <button class="icon-button" id="saveButton" type="button" title="保存">✓</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="view active" id="dayView" aria-label="日计划">
+          <section class="panel date-panel">
+            <label for="selectedDate">日期</label>
+            <input id="selectedDate" type="date" />
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>时间轴</h2>
+              <span class="soft-label">固定时段</span>
+            </div>
+            <div class="timeline" id="timelineList"></div>
+          </section>
+
+          <section class="panel">
+            <h2>饮食</h2>
+            <div class="meal-grid" id="mealGrid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>每日支出</h2>
+              <button class="text-button" data-action="addDayExpense" type="button">添加</button>
+            </div>
+            <div id="dayExpenseList"></div>
+            <p class="summary-line" id="dayExpenseTotal"></p>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>已完成</h2>
+              <button class="text-button" data-action="addDone" type="button">添加</button>
+            </div>
+            <div id="doneList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>每日随笔</h2>
+              <button class="text-button" data-upload="dayNote" type="button">插入媒体</button>
+            </div>
+            <div class="note-editor" id="dayNote" contenteditable="true"></div>
+          </section>
+        </section>
+
+        <section class="view" id="weekView" aria-label="周计划">
+          <section class="panel">
+            <div class="section-head">
+              <h2 id="weekRange">本周</h2>
+              <button class="text-button" data-action="addWeekTask" type="button">添加任务</button>
+            </div>
+            <div class="week-calendar" id="weekCalendar"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>本周重要的事</h2>
+              <button class="text-button" data-action="addWeekImportant" type="button">添加</button>
+            </div>
+            <div id="weekImportantList"></div>
+          </section>
+
+          <section class="panel">
+            <h2>本周任务</h2>
+            <div id="weekTaskList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>每周随笔</h2>
+              <button class="text-button" data-upload="weekNote" type="button">插入媒体</button>
+            </div>
+            <div class="note-editor" id="weekNote" contenteditable="true"></div>
+          </section>
+        </section>
+
+        <section class="view" id="monthView" aria-label="月计划">
+          <section class="panel">
+            <div class="section-head">
+              <h2 id="monthLabel">本月</h2>
+              <input id="monthPicker" type="month" />
+            </div>
+            <div class="month-calendar" id="monthCalendar"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>每日固定打卡</h2>
+              <button class="text-button" data-action="addHabit" type="button">添加</button>
+            </div>
+            <div id="habitList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>本月重要的事</h2>
+              <button class="text-button" data-action="addMonthImportant" type="button">添加</button>
+            </div>
+            <div id="monthImportantList"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h2>收支与预算</h2>
+              <button class="text-button" data-action="addBudget" type="button">预算</button>
+            </div>
+            <div class="finance-summary" id="financeSummary"></div>
+            <div id="budgetList"></div>
+            <div class="section-head compact">
+              <h3>本月流水</h3>
+              <button class="text-button" data-action="addMonthEntry" type="button">添加</button>
+            </div>
+            <div id="monthEntryList"></div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button data-view="month" type="button">月</button>
+        <button data-view="week" type="button">周</button>
+        <button class="active" data-view="day" type="button">日</button>
+      </nav>
+    </div>
+
+    <input id="mediaInput" type="file" accept="image/*,video/*" hidden />
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "每日规划",
+  "short_name": "每日规划",
+  "description": "手机本地运行的月、周、日规划工具",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#f2f2f7",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
